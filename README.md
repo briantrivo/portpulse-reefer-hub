@@ -7,6 +7,7 @@ Built for the **Cognizant Open Agentic Web Challenge** (`$10,000 USD cash + $2,7
 - **Linked Partner (`ClearCustoms Tariff Oracle`):** https://briantrivo.github.io/clearcustoms-tariff-oracle/
 - **Partner GitHub Repo:** https://github.com/briantrivo/clearcustoms-tariff-oracle
 - **Primary GitHub Repo:** https://github.com/briantrivo/portpulse-reefer-hub
+- **Public 1080p Demo Video (YouTube):** https://youtu.be/UyImEgWvkkI
 
 ## Architecture Highlights
 1. **Cross-Origin Agentic Web Mesh (`nsdeploy-link/v1`):**
