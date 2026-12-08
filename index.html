@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PortPulse Refrigerated Cargo Hub</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/reefer-app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Open Agentic Web &middot; Linked Cold-Chain Hub (<code>portpulse_reefer</code>)</p>
+      <h1>PortPulse Refrigerated Cargo Hub</h1>
+      <p class="lead">Match perishable &amp; biologics containers to verified 440V shore-power bays, prevent thermal excursions, and consult our linked partner <strong>ClearCustoms Tariff Oracle</strong> over <code>nsdeploy-link/v1</code>.</p>
+      <nav class="nav-links">
+        <a href="#bays-section">Reefer Plug Bays</a>
+        <a href="#manifest-section">Staging &amp; Manifests</a>
+        <a href="./policies.html">Terminal Policies</a>
+        <a href="https://briantrivo.github.io/clearcustoms-tariff-oracle/">Partner: ClearCustoms Oracle &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="terminal-policies-summary" class="notice">
+      Free berth cancellation 2+ days ahead; $12.00 late-release demurrage fee within 1 day. Pharma GDP bays cap at 1 unit/window. Cross-origin tariff &amp; phyto checks connect live to ClearCustoms Tariff Oracle.
+    </p>
+
+    <section id="bays-section" class="panel">
+      <div class="controls-row">
+        <label>Arrival Date (7-Day Berth Window)
+          <select id="bay-date-select"></select>
+        </label>
+        <label>6-Hour Shore-Power Window
+          <select id="bay-window-select"></select>
+        </label>
+      </div>
+      <div id="bay-cards" class="card-grid"></div>
+    </section>
+
+    <section id="manifest-section" class="panel two-col">
+      <div>
+        <h2>Staged Reefer Basket (<span id="basket-total">$0.00</span>)</h2>
+        <ul id="basket-list" class="clean-list"></ul>
+        <form id="checkout-form">
+          <label>Dispatcher Full Name
+            <input id="dispatcher-name-input" placeholder="Alex Tran" required>
+          </label>
+          <label>Dispatch Notification Email
+            <input id="dispatcher-email-input" type="email" placeholder="dispatch@coldchain.example" required>
+          </label>
+          <button type="submit" class="btn-primary">Confirm Reefer Manifest</button>
+          <p id="checkout-feedback" role="status" class="muted"></p>
+        </form>
+      </div>
+      <div>
+        <h2>Confirmed Manifests &amp; Release</h2>
+        <ul id="manifests-list" class="clean-list"></ul>
+        <form id="cancel-form">
+          <label>Manifest Code
+            <input id="cancel-code-input" placeholder="PP-4082" required>
+          </label>
+          <label>Consignee / Dispatcher Last Name
+            <input id="cancel-lastname-input" placeholder="Tran" required>
+          </label>
+          <button type="submit" class="btn-secondary">Cancel Manifest</button>
+          <p id="cancel-feedback" role="status" class="muted"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask PortPulse Reefer Coordinator</h2>
+      <p>Search cold-chain 440V plug bays, ask linked ClearCustoms Tariff Oracle for fastest FTA/phyto clearance corridors, stage containers, and confirm or cancel manifests.</p>
+      <p class="assistant-note">Your messages and berth data go only to the AI provider and key configured in AI model settings below. Cross-site ClearCustoms calls and irreversible bookings require explicit approval.</p>
+      <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

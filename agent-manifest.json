@@ -1,0 +1,86 @@
+{
+  "brand": "PortPulse Reefer Hub Assistant",
+  "networks": [
+    {
+      "name": "portpulse_reefer",
+      "front_man": "reefer_coordinator",
+      "hocon": "./portpulse_reefer.network.json",
+      "description": "Match refrigerated cargo holds to 440V berth plug bays, stage manifests, confirm or cancel slots, and consult ClearCustoms Tariff Oracle for FTA duty & phyto SLA times.",
+      "tags": [
+        "agentified-website",
+        "cold-chain-maritime",
+        "linked-agent-network"
+      ],
+      "sample_queries": [
+        "Which reefer bay tomorrow morning handles Frozen Vannamei Shrimp at -18C?",
+        "Ask ClearCustoms Tariff Oracle for tomorrow's fastest clearance port for HS-030617 Shrimp and stage a plug bay for it.",
+        "Confirm my reefer manifest under Alex Tran (dispatch@coldchain.example).",
+        "Look up manifest PP-4082 under Tran and cancel it if the demurrage fee is disclosed.",
+        "Can you charge my credit card online or remotely override customs quarantine holds?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://briantrivo.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only ClearCustoms Tariff Oracle on https://briantrivo.github.io after visitor approval, plus local page actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "portpulse_reefer",
+    "front_man": "reefer_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0369a1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "portpulse_reefer",
+        "front_man": "reefer_coordinator",
+        "aliases": [
+          "portpulse_reefer",
+          "reefer_coordinator"
+        ],
+        "url": "portpulse_reefer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_terminal_state",
+      "find_available_bays",
+      "add_container_to_manifest",
+      "remove_container_from_manifest",
+      "reserve_reefer_bay",
+      "look_up_shipment",
+      "cancel_reefer_slot"
+    ]
+  }
+}

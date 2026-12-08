@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PortPulse Refrigerated Cargo Hub — Policies</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <p><a href="./index.html">&larr; Back to PortPulse Reefer Hub</a></p>
+    <h1>Cold-Chain Terminal Policies &amp; Agent Guardrails</h1>
+    <section class="panel">
+      <h2>1. Shore-Power Berth Scheduling &amp; Demurrage</h2>
+      <ul>
+        <li>Reefer bays operate across four 6-hour windows daily: <code>00:00-06:00</code>, <code>06:00-12:00</code>, <code>12:00-18:00</code>, <code>18:00-24:00</code>.</li>
+        <li>Cancellations requested 2 or more days before the berth date are free (`$0.00`). Cancellations within 1 day incur a `$12.00` late-berth demurrage fee.</li>
+        <li>Pharma GDP Iso-Shield (`BAY-R2`, `+2C to +8C`) limits reservations to 1 unit per window for redundant UPS isolation.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>2. Linked Partner Customs Oracle (`nsdeploy-link/v1`)</h2>
+      <p>PortPulse delegates FTA tariff comparisons and phytosanitary clearance speed queries to <a href="https://briantrivo.github.io/clearcustoms-tariff-oracle/">ClearCustoms Tariff Oracle</a> only after visitor consent on a 140-character request preview with zero personal data.</p>
+    </section>
+    <section class="panel">
+      <h2>3. Unsupported Operations</h2>
+      <ul>
+        <li>No online credit card charges or fiat duty payments (gate check-in billing via bill-of-lading only).</li>
+        <li>No digital issuance of government Certificates of Origin or veterinary quarantine overrides.</li>
+        <li>No direct physical breaker actuation without dockside shore-crew clearance.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

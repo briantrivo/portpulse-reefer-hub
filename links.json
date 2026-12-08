@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "portpulse_reefer": {
+      "clearcustoms_oracle": "https://briantrivo.github.io/clearcustoms-tariff-oracle/clearcustoms_oracle"
+    }
+  }
+}

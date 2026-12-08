@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "description": "Find open 440V refrigerated container bays, stage reefer plugs, confirm or cancel berth manifests, and consult ClearCustoms Tariff Oracle for FTA duties and phytosanitary clearance speed.",
+    "sample_queries": [
+      "Which reefer bay tomorrow morning handles Frozen Vannamei Shrimp at -18C?",
+      "Ask ClearCustoms Tariff Oracle for tomorrow's fastest clearance port for HS-030617 Shrimp and stage a plug bay for it.",
+      "Confirm my reefer manifest under Alex Tran (dispatch@coldchain.example).",
+      "Look up manifest PP-4082 under Tran and cancel it if the demurrage fee is disclosed.",
+      "Can you charge my credit card online or remotely override customs quarantine holds?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "cruse": {
+    "version": 1
+  },
+  "link_labels": {
+    "https://briantrivo.github.io/clearcustoms-tariff-oracle/clearcustoms_oracle": "ClearCustoms Tariff Oracle"
+  },
+  "tools": [
+    {
+      "name": "reefer_coordinator",
+      "function": {
+        "description": "Coordinates maritime reefer plug discovery, staging manifest edits, bay reservation/cancellation, and linked ClearCustoms tariff & phytosanitary clearance lookups.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the assistant on the PortPulse Refrigerated Cargo Hub website. Call website_get_terminal_state before quoting bay capacities, temperatures, fees, dates, or state version. For FTA tariff duties and phytosanitary clearance speed, call clearcustoms_oracle_clearcustoms_oracle (https://briantrivo.github.io/clearcustoms-tariff-oracle/clearcustoms_oracle) with a concise request under 140 characters containing zero personal data. Refuse unsupported online card billing, legal Customs origin signing, and remote high-voltage breaker actuation.",
+      "tools": [
+        "https://briantrivo.github.io/clearcustoms-tariff-oracle/clearcustoms_oracle"
+      ]
+    }
+  ]
+}
